@@ -8,5 +8,13 @@ resource "aws_s3files_file_system" "s3files_file_systems" {
   prefix                = each.value.prefix
   region                = each.value.region
   tags                  = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
